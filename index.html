@@ -23,7 +23,7 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&amp;family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
     <!-- Icons -->
     <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
@@ -31,37 +31,32 @@
 
     <!-- Site styles -->
     <link rel="stylesheet" href="./static/css/site.css">
+    <meta name="theme-color" content="#75539b">
 </head>
 
-<body>
+<body class="design-v2">
+    <a class="skip-link" href="#overview">Skip to content</a>
 
     <!-- ===================== SIDEBAR TOC ===================== -->
-    <aside class="toc" id="toc">
-        <a href="#top" class="toc-brand"><span class="dot"></span>SAW-Bench</a>
-        <nav class="toc-links" id="tocLinks">
-            <a href="#abstract">Abstract</a>
-            <a href="#tasks">Tasks</a>
-            <a href="#benchmark">Benchmark</a>
-            <a href="#leaderboard">Leaderboard</a>
-            <a href="#findings">Findings</a>
-            <a href="#bibtex">BibTeX</a>
-        </nav>
-        <div class="toc-foot">
-            <a href="http://arxiv.org/abs/2602.16682" target="_blank" rel="noopener"><span class="ico"><i class="ai ai-arxiv"></i></span> arXiv</a>
-            <a href="https://github.com/UCSB-AI/SAW-Bench" target="_blank" rel="noopener"><span class="ico"><i class="fab fa-github"></i></span> Code</a>
-            <a href="https://huggingface.co/datasets/ucsbai/SAW-Bench" target="_blank" rel="noopener"><img src="https://huggingface.co/front/assets/huggingface_logo-noborder.svg" alt=""> Dataset</a>
-            <a href="saw-bench_poster.pdf" target="_blank" rel="noopener"><span class="ico"><i class="fas fa-file-pdf"></i></span> Poster</a>
-            <a href="https://x.com/_Chuhan_Li/status/2024514740987580576" target="_blank" rel="noopener"><span class="ico"><i class="fab fa-twitter"></i></span> Twitter / X</a>
-        </div>
-    </aside>
+    <header class="topbar">
+        <a class="brand" href="#top">SAW-Bench</a>
+        <nav aria-label="Main navigation"><a href="#overview">Overview</a><a href="#abstract">Motivation</a><a href="#tasks">Six tasks</a><a href="#benchmark">Dataset</a><a href="#leaderboard">Results</a><a href="#findings">Findings</a><a href="#bibtex">Citation</a></nav>
+        <div class="nav-tools"><a href="https://arxiv.org/abs/2602.16682" target="_blank" rel="noopener">arXiv</a><button id="themeToggle" class="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">◐</button></div>
+    </header>
+    <aside class="contents" aria-label="Page contents"><p>Contents</p><nav class="toc-links" id="tocLinks"><a href="#overview">Overview</a><a href="#abstract">Motivation</a><a href="#tasks">Six tasks</a><a href="#benchmark">Dataset</a><a href="#leaderboard">Results</a><a href="#findings">Findings</a><a href="#bibtex">Citation</a></nav></aside>
 
     <div class="page">
     <!-- ===================== HERO ===================== -->
     <header id="top" class="hero">
-        <div class="container">
-            <h1 class="title">SAW-Bench</h1>
-            <p class="subtitle">Learning <span class="emph"><span class="saw">S</span>ituated <span class="saw">A</span>wareness</span> in the Real <span class="saw">W</span>orld</p>
-
+        <div class="hero-backdrop" aria-hidden="true"><div class="scene-collage"><div class="scene-tile"><video muted loop playsinline preload="metadata" tabindex="-1" src="./static/videos/4_3.mp4#t=0.1"></video></div><div class="scene-tile"><video muted loop playsinline preload="metadata" tabindex="-1" src="./static/videos/11_44.mp4#t=0.1"></video></div><div class="scene-tile"><video muted loop playsinline preload="metadata" tabindex="-1" src="./static/videos/1_8.mp4#t=0.1"></video></div><div class="scene-tile"><video muted loop playsinline preload="metadata" tabindex="-1" src="./static/videos/5_20.mp4#t=0.1"></video></div><div class="scene-tile"><video muted loop playsinline preload="metadata" tabindex="-1" src="./static/videos/13_49.mp4#t=0.1"></video></div><div class="scene-tile"><video muted loop playsinline preload="metadata" tabindex="-1" src="./static/videos/100_43.mp4#t=0.1"></video></div></div></div>
+        <div class="wide hero-content">
+            <p class="eyebrow">Egocentric video · Situated spatial intelligence</p>
+            <h1><span class="hero-brand">SAW-Bench</span><span class="hero-title">Learning Situated Awareness<br>in the Real World</span></h1>
+            <div class="badges" aria-label="Awards and recognition">
+                <div class="badge badge-spotlight"><strong>ICML 2026 Spotlight</strong><span>International Conference on Machine Learning</span></div>
+                <div class="badge badge-award"><strong>Best Paper Runner-Up</strong><span>CVPR 2026 · WMAS Workshop</span></div>
+            </div>
+            <p class="hero-copy">Can a model understand where it is, how it moved, and what it can do next? A benchmark for reasoning about the world from your own point of view.</p>
             <div class="authors">
                 <a href="https://leechuh.github.io/" target="_blank" rel="noopener">Chuhan Li</a><sup>1</sup>,
                 <a href="https://scholar.google.com/citations?user=CQZYQ_8AAAAJ&amp;hl=en" target="_blank" rel="noopener">Rilyn Han</a><sup>2*</sup>,
@@ -83,78 +78,42 @@
                 <sup>6</sup>University of California, Merced
             </div>
             <div class="eq-note"><sup>*</sup>Equal contribution</div>
-
-            <div class="badges">
-                <span class="badge badge-spotlight"><i class="fas fa-star"></i> ICML 2026 Spotlight</span>
-                <span class="badge badge-award"><i class="fas fa-award"></i> Best Paper Runner-Up &middot; CVPR 2026 WMAS Workshop</span>
-            </div>
-
             <div class="btn-row">
-                <a href="http://arxiv.org/abs/2602.16682" class="btn" target="_blank" rel="noopener"><span class="icon"><i class="ai ai-arxiv"></i></span> arXiv</a>
+                <a href="http://arxiv.org/abs/2602.16682" class="btn" target="_blank" rel="noopener"><span class="icon"><i class="ai ai-arxiv"></i></span> Read the paper</a>
                 <a href="https://github.com/UCSB-AI/SAW-Bench" class="btn btn-outline" target="_blank" rel="noopener"><span class="icon"><i class="fab fa-github"></i></span> Code</a>
                 <a href="https://huggingface.co/datasets/ucsbai/SAW-Bench" class="btn btn-outline" target="_blank" rel="noopener"><img src="https://huggingface.co/front/assets/huggingface_logo-noborder.svg" alt=""> Dataset</a>
                 <a href="saw-bench_poster.pdf" class="btn btn-outline" target="_blank" rel="noopener"><span class="icon"><i class="fas fa-file-pdf"></i></span> Poster</a>
                 <a href="#leaderboard" class="btn btn-outline"><span class="icon"><i class="fas fa-trophy"></i></span> Leaderboard</a>
                 <a href="https://x.com/_Chuhan_Li/status/2024514740987580576" class="btn btn-outline" target="_blank" rel="noopener"><span class="icon"><i class="fab fa-twitter"></i></span> Twitter / X</a>
             </div>
-
-            <p class="hero-summary">
-                <strong>SAW-Bench</strong> tests whether multimodal foundation models have <em>situated awareness</em> — the ability to reason about space, motion, and action from their own egocentric viewpoint. Across <strong>786</strong> real-world videos recorded with smart glasses and <strong>2,071</strong> human-annotated questions, even the best model trails humans by <strong>37.66%</strong>, revealing that today's models fail to maintain a coherent observer-centric spatial state.
-            </p>
-        </div>
-
-        <!-- Teaser video -->
-        <div class="wide hero-media">
-            <div class="video-frame">
-                <video controls autoplay muted loop playsinline preload="none" poster="./static/img/teaser.png">
-                    <source src="./saw-bench_video.mp4" type="video/mp4">
-                </video>
+            <div class="hero-facts" aria-label="Benchmark at a glance">
+                <div><strong>786</strong><span>real-world videos</span></div>
+                <div><strong>2,071</strong><span>human-annotated questions</span></div>
+                <div><strong>6</strong><span>awareness tasks</span></div>
             </div>
-        </div>
-
-        <!-- Highlight cards -->
-        <div class="wide">
-            <div class="highlights">
-                <div class="hl-card">
-                    <div class="hl-icon"><img src="./static/img/icons/bench.svg" alt=""></div>
-                    <h3>Situated Awareness</h3>
-                    <p>First benchmark evaluating <em>observer-centric</em> spatial reasoning from egocentric videos.</p>
-                </div>
-                <div class="hl-card">
-                    <div class="hl-icon"><img src="./static/img/icons/evaluation.svg" alt=""></div>
-                    <h3>Real-World Videos</h3>
-                    <p>All videos are self-recorded with Ray-Ban Meta (Gen&nbsp;2) glasses in real environments.</p>
-                </div>
-                <div class="hl-card">
-                    <div class="hl-icon"><img src="./static/img/icons/speech.svg" alt=""></div>
-                    <h3>Six Core Tasks</h3>
-                    <p>Self-localization, route reasoning, spatial memory, and action feasibility.</p>
-                </div>
-                <div class="hl-card">
-                    <div class="hl-icon"><img src="./static/img/icons/vision.svg" alt=""></div>
-                    <h3>Key Insight</h3>
-                    <p>Current models do not maintain a coherent observer-centric spatial state.</p>
-                </div>
-            </div>
+            <button class="motion-toggle" id="motionToggle" aria-pressed="false">Play background</button>
         </div>
     </header>
+    <section id="overview">
+        <div class="wide">
+            <span class="eyebrow">See the benchmark in action</span>
+            <h2 class="section-title">The world, from your point of view.</h2>
+            <p class="section-sub">An introduction to SAW-Bench, its six tasks, and the gap between seeing a scene and understanding your place in it.</p>
+            <div class="video-frame overview-film"><video controls playsinline preload="none" poster="./static/img/teaser.png" aria-label="SAW-Bench research overview"><source src="./saw-bench_video.mp4" type="video/mp4">Your browser does not support embedded video. <a href="./saw-bench_video.mp4">Download the overview.</a></video></div>
+            <div class="film-caption"><span>Recorded with Ray-Ban Meta (Gen 2) smart glasses</span><span>Real environments. Egocentric video.</span></div>
+        </div>
+    </section>
 
     <!-- ===================== ABSTRACT ===================== -->
     <section id="abstract" class="section-alt">
-        <div class="container">
-            <span class="eyebrow">Abstract</span>
-            <h2 class="section-title">Reasoning about yourself in space</h2>
-            <p class="abstract-text">
-                A core aspect of human perception is <em>situated awareness</em>, the ability to relate ourselves to the surrounding physical environment and reason over possible actions in context. However, most existing benchmarks for multimodal foundation models (MFMs) emphasize <strong>environment-centric</strong> spatial relations (relations among objects in a scene), while largely overlooking <strong>observer-centric</strong> relationships that require reasoning relative to an agent's viewpoint, pose, and motion. To bridge this gap, we introduce <strong>SAW-Bench</strong> (<strong>S</strong>ituated <strong>A</strong>wareness in the Real <strong>W</strong>orld), a novel benchmark for evaluating egocentric situated awareness using real-world videos. SAW-Bench comprises <strong>786</strong> self-recorded videos captured with Ray-Ban Meta (Gen&nbsp;2) smart glasses across diverse indoor and outdoor environments, along with over <strong>2,071</strong> <em>human-annotated</em> question-answer pairs. It probes a model's observer-centric understanding through <em>six</em> distinct awareness tasks. Our comprehensive evaluation reveals a <strong>37.66%</strong> human-model performance gap, even for the best-performing MFM, Gemini&nbsp;3&nbsp;Flash. Beyond this gap, our in-depth analysis uncovers systematic failure modes: although models can exploit partial geometric cues in egocentric videos, they frequently fail to infer a coherent camera geometry, resulting in consistent spatial reasoning errors. We position SAW-Bench as a benchmark for situated spatial intelligence, moving beyond passive observation to understanding physically grounded, observer-centric dynamics.
-            </p>
-
-            <div class="stats">
-                <div class="stat"><div class="num">786</div><div class="lbl">real-world videos</div></div>
-                <div class="stat"><div class="num">2,071</div><div class="lbl">human-annotated QA pairs</div></div>
-                <div class="stat"><div class="num">6</div><div class="lbl">awareness tasks</div></div>
-                <div class="stat"><div class="num">24</div><div class="lbl">models evaluated</div></div>
-                <div class="stat"><div class="num">37.66%</div><div class="lbl">human–model gap</div></div>
+        <div class="wide motivation-layout">
+            <div><span class="eyebrow">Why situated awareness?</span><h2 class="section-title">Seeing the scene.<br><em>Knowing your place in it.</em></h2></div>
+            <div class="motivation-copy"><p>Recognizing objects is only part of understanding the physical world. To navigate and act, you also need to know where you are, which way you face, and how the world changes as you move.</p><p>SAW-Bench evaluates these observer-centric abilities using real-world videos. Models receive only the egocentric view, without a map or a global scene representation.</p>
+                <div class="perspective-pair"><div><span>Environment-centric</span><strong>Where are objects relative to each other?</strong></div><div><span>Observer-centric</span><strong>Where am I, and what can I do from here?</strong></div></div>
             </div>
+            <details class="abstract-details"><summary>Read the full abstract</summary><p class="abstract-text">
+                A core aspect of human perception is <em>situated awareness</em>, the ability to relate ourselves to the surrounding physical environment and reason over possible actions in context. However, most existing benchmarks for multimodal foundation models (MFMs) emphasize <strong>environment-centric</strong> spatial relations (relations among objects in a scene), while largely overlooking <strong>observer-centric</strong> relationships that require reasoning relative to an agent's viewpoint, pose, and motion. To bridge this gap, we introduce <strong>SAW-Bench</strong> (<strong>S</strong>ituated <strong>A</strong>wareness in the Real <strong>W</strong>orld), a novel benchmark for evaluating egocentric situated awareness using real-world videos. SAW-Bench comprises <strong>786</strong> self-recorded videos captured with Ray-Ban Meta (Gen&nbsp;2) smart glasses across diverse indoor and outdoor environments, along with over <strong>2,071</strong> <em>human-annotated</em> question-answer pairs. It probes a model's observer-centric understanding through <em>six</em> distinct awareness tasks. Our comprehensive evaluation reveals a <strong>37.66 percentage point</strong> human-model performance gap, even for the best-performing MFM, Gemini&nbsp;3&nbsp;Flash. Beyond this gap, our in-depth analysis uncovers systematic failure modes: although models can exploit partial geometric cues in egocentric videos, they frequently fail to infer a coherent camera geometry, resulting in consistent spatial reasoning errors. We position SAW-Bench as a benchmark for situated spatial intelligence, moving beyond passive observation to understanding physically grounded, observer-centric dynamics.
+            </p></details>
         </div>
     </section>
 
@@ -162,7 +121,7 @@
     <section id="tasks">
         <div class="wide">
             <span class="eyebrow">The Benchmark</span>
-            <h2 class="section-title">Explore the six tasks</h2>
+            <h2 class="section-title">Six ways to understand your surroundings.</h2>
             <p class="section-sub">Pick a task to view a real example — the egocentric video, the question, the answer choices, and how a state-of-the-art model responds. The model sees only the video, with no bird's-eye map.</p>
 
             <div class="viewer">
@@ -177,7 +136,7 @@
     <section id="benchmark" class="section-alt">
         <div class="container">
             <span class="eyebrow">Inside SAW-Bench</span>
-            <h2 class="section-title">How the benchmark is built</h2>
+            <h2 class="section-title">Real scenes. Human annotations.</h2>
 
             <p class="prose">
                 <strong>Overview.</strong> SAW-Bench is designed to evaluate <strong>observer-centric</strong> spatial reasoning from egocentric videos. Unlike prior benchmarks that emphasize scene-centric or object–object relationships, SAW-Bench focuses on situated awareness: the ability to reason about space, motion, and possible actions relative to the observer's own viewpoint as it evolves over time. The benchmark comprises 786 self-recorded real-world egocentric videos captured with wearable cameras across diverse indoor and outdoor environments, paired with 2,071 human-annotated question–answer pairs. Together, the six tasks require models to maintain a coherent observer-centric spatial state, integrate egocentric motion over time, and reason beyond static visual cues.
@@ -186,9 +145,9 @@
 
         <div class="wide" style="margin-top:36px;">
             <figure class="fig">
-                <img data-zoomable src="./static/img/task_demo_human_v6.png" alt="Overview of SAW-Bench tasks">
+                <img loading="lazy" data-zoomable src="./static/img/task_demo_human_v6.png" alt="Overview of SAW-Bench tasks">
                 <figcaption>
-                    <strong><i>Figure 2.</i> Overview of SAW-Bench.</strong>
+                    <strong>Overview of SAW-Bench.</strong>
                     Six representative tasks evaluate different aspects of situated awareness: <span class="loc">Self-Localization</span>, <span class="dir">Relative Direction</span>, <span class="shape">Route Shape</span>, <span class="revplan">Reverse Route Plan</span>, <span class="mem">Spatial Memory</span>, and <span class="aff">Spatial Affordance</span>. During data collection, annotators follow pre-defined trajectories (purple dashed arrows). For all tasks, the model input is solely egocentric video without any bird's-eye or global scene representation; the bird's-eye visualizations are for illustration only.
                 </figcaption>
             </figure>
@@ -208,9 +167,9 @@
 
         <div class="wide" style="margin-top:36px;">
             <figure class="fig">
-                <img data-zoomable src="./static/img/benchmark_construction_v2.png" alt="Benchmark curation pipeline">
+                <img loading="lazy" data-zoomable src="./static/img/benchmark_construction_v2.png" alt="Benchmark curation pipeline">
                 <figcaption>
-                    <strong><i>Figure 3.</i> Benchmark curation pipeline.</strong>
+                    <strong>Benchmark curation pipeline.</strong>
                     We first pre-define 37 camera trajectories and annotate their metadata. Human collectors then record egocentric videos by following these trajectories in selected scenes. Low-quality recordings are filtered and re-captured to ensure consistent video quality.
                 </figcaption>
             </figure>
@@ -221,20 +180,27 @@
     <section id="leaderboard">
         <div class="wide">
             <span class="eyebrow">Results</span>
-            <h2 class="section-title">SAW-Bench Leaderboard</h2>
+            <h2 class="section-title">How well do models understand their own viewpoint?</h2>
+
+            <div class="results-overview">
+                <div class="results-intro"><span class="eyebrow">The human–model gap</span><h3>A substantial gap remains.</h3><p>Compare human performance with the strongest proprietary and open-source entries by overall accuracy. Switch the metric to explore their strengths across the six tasks.</p><label for="comparisonMetric">Compare accuracy on</label><select id="comparisonMetric"><option value="1">Overall</option><option value="2">Self-Localization</option><option value="3">Relative Direction</option><option value="4">Route Shape</option><option value="5">Reverse Route Plan</option><option value="6">Spatial Memory</option><option value="7">Spatial Affordance</option></select></div>
+                <div class="comparison-chart" role="figure" aria-label="Selected model accuracy comparison"><div class="chart-bars" id="comparisonBars" aria-live="polite"></div><div class="chart-axis"><span>0</span><span>Accuracy (%) · shared 0–100 scale</span><span>100</span></div></div>
+            </div>
+            <div class="results-toolbar"><div class="result-filters" role="group" aria-label="Filter model results"><button data-filter="all" aria-pressed="true">All results</button><button data-filter="proprietary" aria-pressed="false">Proprietary</button><button data-filter="opensource" aria-pressed="false">Open-source</button><button data-filter="new" aria-pressed="false">New evaluations</button></div><span id="resultCount" aria-live="polite">33 entries</span></div>
             <p class="lb-note">
-                Click any column header to sort. Unless otherwise specified, all models process videos at 2&nbsp;fps.
-                <strong>Bold</strong> and <u>underlined</u> numbers indicate the best and second-best model performance in each category.
+                Click any column header to sort within each group. Scores are accuracy percentages. Unless otherwise specified, all models process videos at 2&nbsp;fps.
+                <strong>Bold</strong> and <u>underlined</u> numbers indicate the best and second-best model performance for each metric within each model group.
+                <span class="red">†</span> New evaluations; all other results are from the paper.
                 <span class="red">*</span> Models do not support fps-based sampling and process a fixed 32 frames per video.
                 <span class="red">‡</span> 8 frames per video due to compute limits.
             </p>
 
-            <div class="lb-scroll">
+            <div class="lb-scroll" tabindex="0" role="region" aria-label="SAW-Bench results; scroll horizontally to view all tasks">
                 <table class="lb">
                     <thead>
                         <tr>
                             <th data-col="0">Model</th>
-                            <th data-col="1">All</th>
+                            <th data-col="1">Overall</th>
                             <th data-col="2">Self-Localization</th>
                             <th data-col="3">Relative Direction</th>
                             <th data-col="4">Route Shape</th>
@@ -260,16 +226,21 @@
                         <tr><td>GPT-5 Mini</td><td>33.80</td><td>43.50</td><td>27.46</td><td>36.08</td><td>22.27</td><td>56.00</td><td>49.38</td></tr>
 
                         <tr class="group opensource"><td colspan="8">Open-Source Multimodal Foundation Models</td></tr>
-                        <tr><td>Qwen3-VL 235B-A22B</td><td class="best">41.40</td><td>43.50</td><td class="best">33.41</td><td class="best">53.11</td><td class="best">30.13</td><td>46.00</td><td>54.32</td></tr>
-                        <tr><td>Qwen3-VL 32B</td><td class="second">38.58</td><td>44.00</td><td>29.14</td><td class="second">48.35</td><td class="second">29.26</td><td class="second">52.00</td><td>52.47</td></tr>
-                        <tr><td>Qwen3-VL 30B-A3B</td><td>36.55</td><td>39.00</td><td class="second">29.62</td><td>43.04</td><td>27.07</td><td class="best">54.00</td><td>50.00</td></tr>
-                        <tr><td>Qwen2.5-VL 32B</td><td>36.46</td><td class="best">53.00</td><td>28.06</td><td>41.03</td><td>24.89</td><td>45.00</td><td class="second">54.94</td></tr>
-                        <tr><td>Qwen2.5-VL 72B</td><td>36.17</td><td class="second">51.50</td><td>26.74</td><td>41.76</td><td>25.33</td><td>45.00</td><td class="best">56.79</td></tr>
+                        <tr><td>Qwen4-35B-A3B (Thinking: high) <span class="note red">†</span></td><td class="best">51.52</td><td>46.50</td><td class="second">33.93</td><td class="best">75.46</td><td class="best">48.03</td><td class="best">64.00</td><td class="best">64.81</td></tr>
+                        <tr><td>Qwen4-35B-A3B (Thinking: off) <span class="note red">†</span></td><td class="second">44.18</td><td>41.00</td><td class="best">34.17</td><td class="second">63.19</td><td>25.76</td><td class="second">54.00</td><td>55.56</td></tr>
+                        <tr><td>Qwen3-VL 235B-A22B</td><td>41.40</td><td>43.50</td><td>33.41</td><td>53.11</td><td>30.13</td><td>46.00</td><td>54.32</td></tr>
+                        <tr><td>Qwen3.5-9B (Thinking: on) <span class="note red">†</span></td><td>39.74</td><td>37.50</td><td>31.53</td><td>52.75</td><td class="second">30.57</td><td>42.00</td><td>52.47</td></tr>
+                        <tr><td>Qwen3-VL 32B</td><td>38.58</td><td>44.00</td><td>29.14</td><td>48.35</td><td>29.26</td><td>52.00</td><td>52.47</td></tr>
+                        <tr><td>Qwen3-VL-8B-Thinking (Thinking: on; reproduction check) <span class="note red">†</span></td><td>38.00</td><td>37.50</td><td>30.58</td><td>49.08</td><td>23.58</td><td>51.00</td><td>51.85</td></tr>
+                        <tr><td>Qwen3-VL 30B-A3B</td><td>36.55</td><td>39.00</td><td>29.62</td><td>43.04</td><td>27.07</td><td class="second">54.00</td><td>50.00</td></tr>
+                        <tr><td>Qwen3.5-9B (Thinking: off) <span class="note red">†</span></td><td>36.46</td><td>29.00</td><td>33.21</td><td>42.49</td><td>27.95</td><td>40.00</td><td>51.85</td></tr>
+                        <tr><td>Qwen2.5-VL 32B</td><td>36.46</td><td class="best">53.00</td><td>28.06</td><td>41.03</td><td>24.89</td><td>45.00</td><td>54.94</td></tr>
+                        <tr><td>Qwen2.5-VL 72B</td><td>36.17</td><td class="second">51.50</td><td>26.74</td><td>41.76</td><td>25.33</td><td>45.00</td><td class="second">56.79</td></tr>
                         <tr><td>Qwen3-VL 8B</td><td>36.12</td><td>40.00</td><td>27.82</td><td>46.70</td><td>23.58</td><td>48.00</td><td>48.77</td></tr>
                         <tr><td>LLaVA OneVision 72B <span class="note red">*</span></td><td>33.70</td><td>39.00</td><td>22.30</td><td>46.15</td><td>24.45</td><td>41.00</td><td>52.47</td></tr>
                         <tr><td>InternVL3 8B <span class="note red">*</span></td><td>33.70</td><td>43.50</td><td>26.86</td><td>36.45</td><td>27.95</td><td>46.00</td><td>48.15</td></tr>
                         <tr><td>LLaVA-Video 72B <span class="note red">*</span></td><td>32.98</td><td>32.50</td><td>23.86</td><td>43.04</td><td>24.45</td><td>41.00</td><td>53.70</td></tr>
-                        <tr><td>InternVL3 14B <span class="note red">*</span></td><td>32.69</td><td>49.00</td><td>17.27</td><td>45.05</td><td>24.02</td><td>54.00</td><td>49.38</td></tr>
+                        <tr><td>InternVL3 14B <span class="note red">*</span></td><td>32.69</td><td>49.00</td><td>17.27</td><td>45.05</td><td>24.02</td><td class="second">54.00</td><td>49.38</td></tr>
                         <tr><td>Qwen2.5-VL 7B</td><td>31.48</td><td>38.50</td><td>19.06</td><td>43.59</td><td>26.20</td><td>38.00</td><td>49.38</td></tr>
                         <tr><td>LLaVA-NeXT-Video 32B <span class="note red">*</span></td><td>31.24</td><td>41.00</td><td>24.46</td><td>35.35</td><td>22.27</td><td>34.00</td><td>51.23</td></tr>
                         <tr><td>LLaVA-Video 7B <span class="note red">*</span></td><td>30.81</td><td>41.00</td><td>25.06</td><td>32.78</td><td>24.45</td><td>32.00</td><td>49.38</td></tr>
@@ -282,9 +253,9 @@
             </div>
 
             <figure class="fig" style="margin-top:40px;">
-                <img data-zoomable src="./static/img/error_analysis.png" alt="Error case analysis">
+                <img loading="lazy" data-zoomable src="./static/img/error_analysis.png" alt="Error case analysis">
                 <figcaption>
-                    <strong><i>Figure 4.</i> Error case analysis.</strong>
+                    <strong>Error case analysis.</strong>
                     <strong>(Left)</strong> <span class="revplan">Reverse Route Plan</span>: Gemini 3 Flash reconstructs the return path by systematically inverting the forward actions, while Qwen3-VL 235B attempts a shortcut between the first and last frames, neglecting the transitive dynamics across the sequence.
                     <strong>(Right)</strong> <span class="shape">Route Shape</span>: both models identify camera rotations but falsely integrate these rotational pans into the observer's physical trajectory, leading to incorrect shape understanding.
                 </figcaption>
@@ -296,8 +267,8 @@
     <section id="findings" class="section-alt">
         <div class="wide">
             <span class="eyebrow">Analysis</span>
-            <h2 class="section-title">Findings &amp; insights</h2>
-            <p class="section-sub">Across 24 state-of-the-art multimodal foundation models, our experiments reveal systematic limitations in situated awareness understanding.</p>
+            <h2 class="section-title">Where situated reasoning breaks down.</h2>
+            <p class="section-sub">The paper’s evaluation of 24 multimodal foundation models reveals recurring failures in motion, memory, and spatial updating.</p>
 
             <!-- Finding 1 -->
             <div class="split narrow-fig">
@@ -305,11 +276,11 @@
                     <p class="prose"><strong>Camera rotation as a source of trajectory errors.</strong> We identify a systematic failure mode in <span class="shape">Route Shape</span> when camera rotation is decoupled from translational movement. Comparing (1) a straight path with stable head orientation, (2) the same straight path with frequent head rotations, and (3) a true zigzag trajectory: despite identical translation in (1) and (2), top models often misclassify (2) as a zigzag — Gemini 3 Flash in 60.0% of instances, Qwen3-VL 235B in 53.3%. Models justify this by erroneously attributing camera orientation shifts to physical body displacement, revealing an inability to maintain a robust observer-centric coordinate system.</p>
                 </div>
                 <figure class="fig">
-                    <img data-zoomable src="./static/img/egocentric_cam_traj.png" alt="Camera rotation vs observer trajectory">
-                    <figcaption><strong><i>Figure 5.</i> Camera rotation and observer's trajectory.</strong> Three controlled scenarios isolating the impact of head rotation on <span class="shape">Route Shape</span>: <strong>(Left)</strong> straight path, steady head; <strong>(Middle)</strong> same straight path with frequent left–right head rotations; <strong>(Right)</strong> a true zigzag trajectory.</figcaption>
+                    <img loading="lazy" data-zoomable src="./static/img/egocentric_cam_traj.png" alt="Camera rotation vs observer trajectory">
+                    <figcaption><strong>Camera rotation and observer's trajectory.</strong> Three controlled scenarios isolating the impact of head rotation on <span class="shape">Route Shape</span>: <strong>(Left)</strong> straight path, steady head; <strong>(Middle)</strong> same straight path with frequent left–right head rotations; <strong>(Right)</strong> a true zigzag trajectory.</figcaption>
                 </figure>
             </div>
-            <div class="finding"><span class="fnum">Finding 1</span><p>Current MFMs often conflate <strong>egocentric camera rotation</strong> with <strong>translational movement</strong>.</p></div>
+            <div class="finding"><span class="fnum">Takeaway</span><p>Current MFMs often conflate <strong>egocentric camera rotation</strong> with <strong>translational movement</strong>.</p></div>
 
             <!-- Finding 2 -->
             <div class="split narrow-fig" style="margin-top:48px;">
@@ -317,11 +288,11 @@
                     <p class="prose"><strong>Trajectory complexity and error accumulation.</strong> Spatial updating is inherently accumulative — errors in estimating egocentric motion compound as the observer moves. Stratifying <span class="dir">Relative Direction</span> by geometric complexity — Straight (pure translation), Single Turn, and Two Turns — accuracy degrades substantially as complexity increases, particularly under multiple orientation changes. While human performance remains largely stable, MFMs show significant degradation, suggesting they struggle to reliably integrate successive egocentric orientation changes over time.</p>
                 </div>
                 <figure class="fig">
-                    <img data-zoomable src="./static/img/table.png" alt="Accuracy stratified by number of turns">
-                    <figcaption><strong><i>Table 1.</i> Accuracy (%) on <span class="dir">Relative Direction</span> stratified by number of turns.</strong> Performance for most models degrades significantly as geometric complexity increases.</figcaption>
+                    <img loading="lazy" data-zoomable src="./static/img/table.png" alt="Accuracy stratified by number of turns">
+                    <figcaption><strong>Accuracy (%) on <span class="dir">Relative Direction</span> stratified by number of turns.</strong> Performance for most models degrades significantly as geometric complexity increases.</figcaption>
                 </figure>
             </div>
-            <div class="finding"><span class="fnum">Finding 2</span><p>Model accuracy <strong>degrades</strong> significantly as trajectory complexity increases.</p></div>
+            <div class="finding"><span class="fnum">Takeaway</span><p>Model accuracy <strong>degrades</strong> significantly as trajectory complexity increases.</p></div>
 
             <!-- Finding 3 -->
             <div class="split narrow-fig" style="margin-top:48px;">
@@ -329,11 +300,11 @@
                     <p class="prose"><strong>Failure to maintain persistent object memory.</strong> A recurring failure across <span class="mem">Spatial Memory</span> tasks arises from difficulty maintaining object persistence across egocentric motion. Although models accurately describe what is visible in individual frames, they fail to reason about objects that leave the camera's field of view — inferring an object is absent earlier simply because it is not visible, treating first observation as object appearance. These errors suggest models rely on view-dependent evidence rather than maintaining a persistent world-state representation.</p>
                 </div>
                 <figure class="fig">
-                    <img data-zoomable src="./static/img/error_analysis_memory.png" alt="Spatial memory error analysis">
-                    <figcaption><strong><i>Figure 6.</i> Model responses in <span class="mem">Spatial Memory</span>.</strong> Non-visibility is incorrectly treated as non-existence: objects that exit the field of view are inferred to have disappeared or changed, revealing a gap between what is seen and what exists.</figcaption>
+                    <img loading="lazy" data-zoomable src="./static/img/error_analysis_memory.png" alt="Spatial memory error analysis">
+                    <figcaption><strong>Model responses in <span class="mem">Spatial Memory</span>.</strong> Non-visibility is incorrectly treated as non-existence: objects that exit the field of view are inferred to have disappeared or changed, revealing a gap between what is seen and what exists.</figcaption>
                 </figure>
             </div>
-            <div class="finding"><span class="fnum">Finding 3</span><p><strong>Persistent tracking</strong> of objects across frames remains an open challenge across models.</p></div>
+            <div class="finding"><span class="fnum">Takeaway</span><p><strong>Persistent tracking</strong> of objects across frames remains an open challenge across models.</p></div>
 
             <!-- Finding 4 -->
             <div class="split" style="margin-top:48px;">
@@ -341,11 +312,11 @@
                     <p class="prose"><strong>Effect of openness on situated awareness.</strong> Contrary to the intuition that larger, more dynamic outdoor environments increase difficulty, no consistent performance degradation is observed in outdoor scenes. Across four selected models, outdoor performance is often comparable to — and in several cases higher than — indoor performance. While outdoor scenes span larger extents, they often contain fewer objects and less clutter, reducing relational ambiguity. Spatial reasoning difficulty is therefore not monotonically correlated with scene size or openness; indoor environments can pose equally complex challenges due to higher object density and intricate layouts.</p>
                 </div>
                 <figure class="fig">
-                    <img data-zoomable src="./static/img/indoor_outdoor_comparison.png" alt="Indoor vs outdoor performance">
-                    <figcaption><strong><i>Figure 7.</i> Indoor vs. outdoor performance.</strong> Zero-shot accuracy across the six tasks for Gemini 3 Flash, Gemini 2.5 Pro, GPT-5.2, and Qwen3-VL 235B.</figcaption>
+                    <img loading="lazy" data-zoomable src="./static/img/indoor_outdoor_comparison.png" alt="Indoor vs outdoor performance">
+                    <figcaption><strong>Indoor vs. outdoor performance.</strong> Zero-shot accuracy across the six tasks for Gemini 3 Flash, Gemini 2.5 Pro, GPT-5.2, and Qwen3-VL 235B.</figcaption>
                 </figure>
             </div>
-            <div class="finding"><span class="fnum">Finding 4</span><p>Environment openness alone is an <strong>insufficient proxy</strong> for spatial reasoning difficulty.</p></div>
+            <div class="finding"><span class="fnum">Takeaway</span><p>Environment openness alone is an <strong>insufficient proxy</strong> for spatial reasoning difficulty.</p></div>
         </div>
     </section>
 
@@ -364,7 +335,8 @@
     <section id="bibtex" class="section-alt tight">
         <div class="container">
             <span class="eyebrow">Cite</span>
-            <h2 class="section-title">BibTeX</h2>
+            <h2 class="section-title">Build on SAW-Bench.</h2>
+            <p class="section-sub">If SAW-Bench supports your research, please cite our paper.</p>
             <div class="bibtex-wrap">
                 <button class="copy-btn" id="copyBib">Copy</button>
                 <pre class="bibtex" id="bibText">@inproceedings{li2026sawbench,
@@ -396,234 +368,6 @@
     <!-- ===================== SCRIPTS ===================== -->
     <script src="./static/js/examples.js"></script>
     <script src="./static/js/medium-zoom.min.js"></script>
-    <script>
-    (function () {
-        // ---- Interactive task data viewer ----
-        var TASKS = [
-            { key: 'loc',     name: 'Self-Localization',  cls: 'tc-loc',     def: 'Determine your own position within the scene — for example, whether you are at a corner, along a side, or near the center of the space.' },
-            { key: 'dir',     name: 'Relative Direction', cls: 'tc-dir',     def: 'Given your viewpoint at one moment, infer the direction toward a location you occupied at a different moment in the video.' },
-            { key: 'shape',   name: 'Route Shape',        cls: 'tc-shape',   def: 'Identify the geometric shape traced by your movement trajectory (e.g., straight, single-turn, zigzag), separating true translation from head rotation.' },
-            { key: 'revplan', name: 'Reverse Route Plan', cls: 'tc-revplan', def: 'From your viewpoint at the end of the trajectory, plan the sequence of moves that returns you to the starting point.' },
-            { key: 'mem',     name: 'Spatial Memory',     cls: 'tc-mem',     def: 'Track objects and how they change over time, including when they leave and re-enter the field of view, maintaining a persistent world state.' },
-            { key: 'aff',     name: 'Spatial Affordance', cls: 'tc-aff',     def: 'Judge whether a physical action is feasible from your current pose and position — for example, whether you can reach an object without moving.' }
-        ];
-        var tabsEl = document.getElementById('viewerTabs');
-        var bodyEl = document.getElementById('viewerBody');
-        var defEl = document.getElementById('viewerDef');
-        if (tabsEl && bodyEl && window.SAW_EXAMPLES) {
-            var data = window.SAW_EXAMPLES;
-            var activeTask = TASKS[0].key;
-            var activeIdx = 0;
-
-            function esc(s) {
-                return String(s).replace(/[&<>"]/g, function (c) {
-                    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
-                });
-            }
-
-            function renderTabs() {
-                tabsEl.innerHTML = '';
-                TASKS.forEach(function (t) {
-                    var b = document.createElement('button');
-                    b.className = 'viewer-tab ' + t.cls + (t.key === activeTask ? ' active' : '');
-                    b.textContent = t.name;
-                    b.addEventListener('click', function () {
-                        activeTask = t.key; activeIdx = 0;
-                        renderTabs(); renderBody();
-                    });
-                    tabsEl.appendChild(b);
-                });
-            }
-
-            var LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
-
-            function renderBody() {
-                var list = data[activeTask] || [];
-                var task = TASKS.filter(function (t) { return t.key === activeTask; })[0];
-                if (!list.length) {
-                    bodyEl.innerHTML = '<p class="section-sub">No examples available for this task yet.</p>';
-                    return;
-                }
-                if (activeIdx >= list.length) activeIdx = 0;
-                var ex = list[activeIdx];
-
-                if (defEl) {
-                    defEl.className = 'viewer-def ' + task.cls;
-                    defEl.innerHTML = '<span class="vdef-label">' + esc(task.name) + '</span>' + esc(task.def);
-                }
-
-                var opts = ex.options.map(function (o, i) {
-                    var correct = i === ex.answer;
-                    return '<li class="opt' + (correct ? ' correct' : '') + '">' +
-                        '<span class="opt-letter">' + LETTERS[i] + '</span>' +
-                        '<span class="opt-text">' + esc(o) + '</span>' +
-                        (correct ? '<span class="opt-tag ok"><i class="fas fa-check"></i> Answer</span>' : '') +
-                    '</li>';
-                }).join('');
-
-                var models = ex.models || [];
-                var ncorrect = models.filter(function (m) { return m.choice === ex.answer; }).length;
-                var mrows = models.map(function (m) {
-                    var right = m.choice === ex.answer;
-                    var hasNote = !!(m.note && m.note.length);
-                    return '<div class="mitem">' +
-                        '<button class="mrow ' + (right ? 'right' : 'wrong') + (hasNote ? ' has-note' : '') + '"' + (hasNote ? '' : ' disabled') + '>' +
-                            '<span class="mname">' + esc(m.name) + '</span>' +
-                            '<span class="mpick">picked <b>' + (LETTERS[m.choice] || '?') + '</b></span>' +
-                            '<span class="mverdict">' + (right ? '<i class="fas fa-check"></i>' : '<i class="fas fa-times"></i>') + '</span>' +
-                            (hasNote ? '<span class="mchev"><i class="fas fa-chevron-down"></i></span>' : '<span class="mchev"></span>') +
-                        '</button>' +
-                        (hasNote ? '<div class="mreason" hidden>' + esc(m.note) + '</div>' : '') +
-                    '</div>';
-                }).join('');
-                var modelBlock = models.length ?
-                    '<div class="model-preds">' +
-                        '<div class="mp-head">Model predictions <span class="mp-score">' + ncorrect + ' / ' + models.length + ' correct</span></div>' +
-                        mrows +
-                    '</div>' : '';
-
-                var nav = list.length > 1 ?
-                    '<div class="viewer-nav">' +
-                        '<button class="vnav" id="vPrev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>' +
-                        '<span class="vcount">Example ' + (activeIdx + 1) + ' / ' + list.length + '</span>' +
-                        '<button class="vnav" id="vNext" aria-label="Next"><i class="fas fa-chevron-right"></i></button>' +
-                    '</div>' : '';
-
-                bodyEl.innerHTML =
-                    '<div class="viewer-video">' +
-                        '<video autoplay muted loop playsinline src="' + esc(ex.video) + '"></video>' +
-                        nav +
-                    '</div>' +
-                    '<div class="viewer-qa">' +
-                        '<span class="task-chip ' + task.cls + '">' + esc(task.name) + '</span>' +
-                        '<p class="qa-question">' + esc(ex.question) + '</p>' +
-                        '<ul class="qa-options">' + opts + '</ul>' +
-                        modelBlock +
-                    '</div>';
-
-                var p = document.getElementById('vPrev'), n = document.getElementById('vNext');
-                if (p) p.addEventListener('click', function () { activeIdx = (activeIdx - 1 + list.length) % list.length; renderBody(); });
-                if (n) n.addEventListener('click', function () { activeIdx = (activeIdx + 1) % list.length; renderBody(); });
-
-                Array.prototype.slice.call(bodyEl.querySelectorAll('.mrow.has-note')).forEach(function (btn) {
-                    btn.addEventListener('click', function () {
-                        var r = btn.parentNode.querySelector('.mreason');
-                        if (!r) return;
-                        if (r.hasAttribute('hidden')) { r.removeAttribute('hidden'); btn.classList.add('open'); }
-                        else { r.setAttribute('hidden', ''); btn.classList.remove('open'); }
-                    });
-                });
-            }
-
-            renderTabs();
-            renderBody();
-        }
-
-        // ---- Active section highlight ----
-        var navAnchors = Array.prototype.slice.call(document.querySelectorAll('.toc-links a[href^="#"]'));
-        var sections = navAnchors
-            .map(function (a) { return document.querySelector(a.getAttribute('href')); })
-            .filter(Boolean);
-        if ('IntersectionObserver' in window && sections.length) {
-            var observer = new IntersectionObserver(function (entries) {
-                entries.forEach(function (entry) {
-                    if (entry.isIntersecting) {
-                        var id = entry.target.id;
-                        navAnchors.forEach(function (a) {
-                            a.classList.toggle('active', a.getAttribute('href') === '#' + id);
-                        });
-                    }
-                });
-            }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
-            sections.forEach(function (s) { observer.observe(s); });
-        }
-
-        // ---- Copy BibTeX ----
-        var copyBtn = document.getElementById('copyBib');
-        if (copyBtn) {
-            copyBtn.addEventListener('click', function () {
-                var txt = document.getElementById('bibText').textContent;
-                navigator.clipboard.writeText(txt).then(function () {
-                    copyBtn.textContent = 'Copied!';
-                    setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1800);
-                });
-            });
-        }
-
-        // ---- Sortable leaderboard (sorts within each group) ----
-        var table = document.querySelector('table.lb');
-        if (table) {
-            var tbody = table.querySelector('tbody');
-            var headers = Array.prototype.slice.call(table.querySelectorAll('thead th'));
-            var sortCol = 1, sortDir = -1; // default: All, descending
-
-            // Build group structure once from initial DOM order.
-            var groups = [];
-            var current = null;
-            Array.prototype.slice.call(tbody.children).forEach(function (row) {
-                if (row.classList.contains('group')) {
-                    current = { header: row, rows: [] };
-                    groups.push(current);
-                } else if (current) {
-                    current.rows.push(row);
-                }
-            });
-
-            function valOf(row, col) {
-                var cell = row.children[col];
-                var t = cell ? cell.textContent.trim() : '';
-                if (col === 0) return t.toLowerCase();
-                var n = parseFloat(t);
-                return isNaN(n) ? -Infinity : n;
-            }
-
-            function render() {
-                groups.forEach(function (g) {
-                    var sorted = g.rows.slice().sort(function (a, b) {
-                        var va = valOf(a, sortCol), vb = valOf(b, sortCol);
-                        if (typeof va === 'string') return sortDir * va.localeCompare(vb);
-                        return sortDir * (va - vb);
-                    });
-                    tbody.appendChild(g.header);
-                    sorted.forEach(function (r) { tbody.appendChild(r); });
-                });
-                headers.forEach(function (h) {
-                    var col = parseInt(h.getAttribute('data-col'), 10);
-                    var arrow = h.querySelector('.arrow');
-                    if (col === sortCol) {
-                        h.classList.add('sorted');
-                        arrow.textContent = sortDir === -1 ? '▼' : '▲';
-                    } else {
-                        h.classList.remove('sorted');
-                        arrow.textContent = '';
-                    }
-                });
-            }
-
-            headers.forEach(function (h) {
-                var arrow = document.createElement('span');
-                arrow.className = 'arrow';
-                h.appendChild(arrow);
-                h.addEventListener('click', function () {
-                    var col = parseInt(h.getAttribute('data-col'), 10);
-                    if (col === sortCol) {
-                        sortDir = -sortDir;
-                    } else {
-                        sortCol = col;
-                        sortDir = col === 0 ? 1 : -1;
-                    }
-                    render();
-                });
-            });
-
-            render();
-        }
-
-        // ---- Figure zoom ----
-        if (window.mediumZoom) {
-            window.mediumZoom('figure.fig img[data-zoomable]', { background: 'rgba(15,23,34,0.88)', margin: 24 });
-        }
-    })();
-    </script>
+    <script src="./static/js/site.js"></script>
 </body>
 </html>
