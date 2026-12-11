@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,6 +8,7 @@
     <link rel="icon" type="image/svg+xml" href="./static/img/icons/favicon.svg">
 
     <!-- Open Graph -->
+    <link rel="canonical" href="https://sawbench.github.io/">
     <meta property="og:url" content="https://sawbench.github.io/" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="SAW-Bench: Learning Situated Awareness in the Real World" />
@@ -23,47 +24,56 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&amp;family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&amp;family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
     <!-- Icons -->
     <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
 
+    <script>
+        try { document.documentElement.dataset.theme = localStorage.getItem('sawbench-v3-theme') === 'light' ? 'light' : 'dark'; } catch (e) { /* Use the default dark theme if storage is unavailable. */ }
+    </script>
     <!-- Site styles -->
     <link rel="stylesheet" href="./static/css/site.css">
-    <meta name="theme-color" content="#75539b">
+    <link rel="stylesheet" href="./static/css/site3.css">
+    <meta name="theme-color" content="#071426">
+    <meta name="description" content="SAW-Bench evaluates situated awareness through 786 real-world egocentric videos and 2,071 human-annotated questions.">
 </head>
 
-<body class="design-v2">
+<body class="design-v3">
     <a class="skip-link" href="#overview">Skip to content</a>
 
     <!-- ===================== SIDEBAR TOC ===================== -->
     <header class="topbar">
         <a class="brand" href="#top">SAW-Bench</a>
-        <nav aria-label="Main navigation"><a href="#overview">Overview</a><a href="#abstract">Motivation</a><a href="#tasks">Six tasks</a><a href="#benchmark">Dataset</a><a href="#leaderboard">Results</a><a href="#findings">Findings</a><a href="#bibtex">Citation</a></nav>
-        <div class="nav-tools"><a href="https://arxiv.org/abs/2602.16682" target="_blank" rel="noopener">arXiv</a><button id="themeToggle" class="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">◐</button></div>
+        <nav class="toc-links" aria-label="Main navigation"><a href="#tasks">Explore</a><a href="#overview">Overview</a><a href="#benchmark">Benchmark</a><a href="#leaderboard">Results</a><a href="#findings">Findings</a><a href="#bibtex">Citation</a></nav>
+        <div class="nav-tools"><a href="https://arxiv.org/abs/2602.16682" target="_blank" rel="noopener">arXiv</a><button id="themeToggle" class="theme-toggle" aria-label="Switch to light theme" aria-pressed="true">◐</button></div>
     </header>
-    <aside class="contents" aria-label="Page contents"><p>Contents</p><nav class="toc-links" id="tocLinks"><a href="#overview">Overview</a><a href="#abstract">Motivation</a><a href="#tasks">Six tasks</a><a href="#benchmark">Dataset</a><a href="#leaderboard">Results</a><a href="#findings">Findings</a><a href="#bibtex">Citation</a></nav></aside>
 
-    <div class="page">
+    <main class="page">
     <!-- ===================== HERO ===================== -->
     <header id="top" class="hero">
-        <div class="hero-backdrop" aria-hidden="true"><div class="scene-collage"><div class="scene-tile"><video muted loop playsinline preload="metadata" tabindex="-1" src="./static/videos/4_3.mp4#t=0.1"></video></div><div class="scene-tile"><video muted loop playsinline preload="metadata" tabindex="-1" src="./static/videos/11_44.mp4#t=0.1"></video></div><div class="scene-tile"><video muted loop playsinline preload="metadata" tabindex="-1" src="./static/videos/1_8.mp4#t=0.1"></video></div><div class="scene-tile"><video muted loop playsinline preload="metadata" tabindex="-1" src="./static/videos/5_20.mp4#t=0.1"></video></div><div class="scene-tile"><video muted loop playsinline preload="metadata" tabindex="-1" src="./static/videos/13_49.mp4#t=0.1"></video></div><div class="scene-tile"><video muted loop playsinline preload="metadata" tabindex="-1" src="./static/videos/100_43.mp4#t=0.1"></video></div></div></div>
-        <div class="wide hero-content">
-            <p class="eyebrow">Egocentric video · Situated spatial intelligence</p>
-            <h1><span class="hero-brand">SAW-Bench</span><span class="hero-title">Learning Situated Awareness<br>in the Real World</span></h1>
-            <div class="badges" aria-label="Awards and recognition">
-                <div class="badge badge-spotlight"><strong>ICML 2026 Spotlight</strong><span>International Conference on Machine Learning</span></div>
-                <div class="badge badge-award"><strong>Best Paper Runner-Up</strong><span>CVPR 2026 · WMAS Workshop</span></div>
-            </div>
-            <p class="hero-copy">Can a model understand where it is, how it moved, and what it can do next? A benchmark for reasoning about the world from your own point of view.</p>
-            <div class="authors">
+        <div class="wide hero-grid">
+            <div class="hero-intro">
+                <p class="hero-kicker">Situated spatial intelligence</p>
+                <h1>SAW-Bench<span class="title-period">.</span></h1>
+                <p class="hero-tagline">You see the world.<br>Do you know where you are?</p>
+                <p class="hero-copy">Learning Situated Awareness in the Real World.<br>A benchmark of <strong>786 egocentric videos</strong> and <strong>2,071 questions</strong> that goes beyond recognizing a scene to understanding your place in it.</p>
+                <div class="btn-row">
+                    <a class="btn" href="https://arxiv.org/abs/2602.16682" target="_blank" rel="noopener">Paper</a>
+                    <a class="btn btn-outline" href="https://github.com/UCSB-AI/SAW-Bench" target="_blank" rel="noopener">Code</a>
+                    <a class="btn btn-outline" href="https://huggingface.co/datasets/ucsbai/SAW-Bench" target="_blank" rel="noopener">Dataset</a>
+                    <a class="btn btn-outline" href="saw-bench_poster.pdf" target="_blank" rel="noopener">Poster</a>
+                    <a class="btn btn-outline" href="https://x.com/_Chuhan_Li/status/2024514740987580576" target="_blank" rel="noopener" aria-label="SAW-Bench on X">X</a>
+                </div>
+                <div class="recognition"><span class="recognition-spotlight">ICML 2026 <b>Spotlight</b></span><span class="recognition-award">CVPR 2026 · WMAS <b>Best Paper Runner-Up</b></span></div>
+                <div class="authors">
                 <a href="https://leechuh.github.io/" target="_blank" rel="noopener">Chuhan Li</a><sup>1</sup>,
                 <a href="https://scholar.google.com/citations?user=CQZYQ_8AAAAJ&amp;hl=en" target="_blank" rel="noopener">Rilyn Han</a><sup>2*</sup>,
                 <a href="https://stanford.edu/~joycj/" target="_blank" rel="noopener">Joy Hsu</a><sup>3*</sup>,
                 <a href="https://cheryyunl.github.io" target="_blank" rel="noopener">Yongyuan Liang</a><sup>4*</sup>,
-                <a href="https://www.linkedin.com/in/rdhawan255/" target="_blank" rel="noopener">Rajiv Dhawan</a><sup>5</sup>,
                 <br>
+                <a href="https://www.linkedin.com/in/rdhawan255/" target="_blank" rel="noopener">Rajiv Dhawan</a><sup>5</sup>,
                 <a href="https://jiajunwu.com/" target="_blank" rel="noopener">Jiajun Wu</a><sup>3</sup>,
                 <a href="https://faculty.ucmerced.edu/mhyang/" target="_blank" rel="noopener">Ming-Hsuan Yang</a><sup>6</sup>,
                 <a href="https://eric-xw.github.io/" target="_blank" rel="noopener">Xin Eric Wang</a><sup>1</sup>
@@ -78,46 +88,22 @@
                 <sup>6</sup>University of California, Merced
             </div>
             <div class="eq-note"><sup>*</sup>Equal contribution</div>
-            <div class="btn-row">
-                <a href="http://arxiv.org/abs/2602.16682" class="btn" target="_blank" rel="noopener"><span class="icon"><i class="ai ai-arxiv"></i></span> Read the paper</a>
-                <a href="https://github.com/UCSB-AI/SAW-Bench" class="btn btn-outline" target="_blank" rel="noopener"><span class="icon"><i class="fab fa-github"></i></span> Code</a>
-                <a href="https://huggingface.co/datasets/ucsbai/SAW-Bench" class="btn btn-outline" target="_blank" rel="noopener"><img src="https://huggingface.co/front/assets/huggingface_logo-noborder.svg" alt=""> Dataset</a>
-                <a href="saw-bench_poster.pdf" class="btn btn-outline" target="_blank" rel="noopener"><span class="icon"><i class="fas fa-file-pdf"></i></span> Poster</a>
-                <a href="#leaderboard" class="btn btn-outline"><span class="icon"><i class="fas fa-trophy"></i></span> Leaderboard</a>
-                <a href="https://x.com/_Chuhan_Li/status/2024514740987580576" class="btn btn-outline" target="_blank" rel="noopener"><span class="icon"><i class="fab fa-twitter"></i></span> Twitter / X</a>
+
             </div>
-            <div class="hero-facts" aria-label="Benchmark at a glance">
-                <div><strong>786</strong><span>real-world videos</span></div>
-                <div><strong>2,071</strong><span>human-annotated questions</span></div>
-                <div><strong>6</strong><span>awareness tasks</span></div>
+            <div class="demo-stage" aria-label="Explore situated awareness examples">
+                <div class="demo-top"><span class="mono" id="demoLabel">SELF-LOCALIZATION</span><div class="demo-controls"><button id="demoPrev" type="button" aria-label="Previous task">‹</button><span class="mono" id="demoCount">01 / 06</span><button id="demoNext" type="button" aria-label="Next task">›</button></div></div>
+                <div class="demo-film"><video id="demoVideo" controls muted playsinline preload="metadata" poster="./static/img/index3/lecture-hall.jpg" src="./static/videos/4_3.mp4" aria-label="Egocentric video for the selected task"></video><span class="video-label mono" aria-hidden="true">EGOCENTRIC VIEW</span></div>
+                <div class="demo-content" aria-live="polite">
+                    <p class="demo-question" id="demoQuestion">Are you positioned near the corner, along the side, or near the center of the lecture hall?</p>
+                    <div class="demo-answer-grid"><div><span class="mono">MODEL ANSWER</span><strong id="demoPrediction">Side</strong><small id="demoModel">Gemini 3 Flash</small></div><div><span class="mono">GROUND TRUTH</span><strong id="demoAnswer">Corner</strong><small id="demoVerdict">A different point of view.</small></div></div>
+                </div>
+                <div class="demo-bottom"><span>Real videos. Actual model predictions.</span><a href="#tasks">Explore all six tasks</a></div>
             </div>
-            <button class="motion-toggle" id="motionToggle" aria-pressed="false">Play background</button>
         </div>
+        <a class="scroll-cue" href="#tasks">See it from your own perspective<span aria-hidden="true"></span></a>
     </header>
-    <section id="overview">
-        <div class="wide">
-            <span class="eyebrow">See the benchmark in action</span>
-            <h2 class="section-title">The world, from your point of view.</h2>
-            <p class="section-sub">An introduction to SAW-Bench, its six tasks, and the gap between seeing a scene and understanding your place in it.</p>
-            <div class="video-frame overview-film"><video controls playsinline preload="none" poster="./static/img/teaser.png" aria-label="SAW-Bench research overview"><source src="./saw-bench_video.mp4" type="video/mp4">Your browser does not support embedded video. <a href="./saw-bench_video.mp4">Download the overview.</a></video></div>
-            <div class="film-caption"><span>Recorded with Ray-Ban Meta (Gen 2) smart glasses</span><span>Real environments. Egocentric video.</span></div>
-        </div>
-    </section>
+    <div class="benchmark-strip"><div class="wide"><div><strong>786</strong><span>real-world videos</span></div><div><strong>2,071</strong><span>human-annotated questions</span></div><div><strong>6</strong><span>awareness tasks</span></div><div><strong>37.66<span> pp</span></strong><span>human–model gap in the paper</span></div></div></div>
 
-    <!-- ===================== ABSTRACT ===================== -->
-    <section id="abstract" class="section-alt">
-        <div class="wide motivation-layout">
-            <div><span class="eyebrow">Why situated awareness?</span><h2 class="section-title">Seeing the scene.<br><em>Knowing your place in it.</em></h2></div>
-            <div class="motivation-copy"><p>Recognizing objects is only part of understanding the physical world. To navigate and act, you also need to know where you are, which way you face, and how the world changes as you move.</p><p>SAW-Bench evaluates these observer-centric abilities using real-world videos. Models receive only the egocentric view, without a map or a global scene representation.</p>
-                <div class="perspective-pair"><div><span>Environment-centric</span><strong>Where are objects relative to each other?</strong></div><div><span>Observer-centric</span><strong>Where am I, and what can I do from here?</strong></div></div>
-            </div>
-            <details class="abstract-details"><summary>Read the full abstract</summary><p class="abstract-text">
-                A core aspect of human perception is <em>situated awareness</em>, the ability to relate ourselves to the surrounding physical environment and reason over possible actions in context. However, most existing benchmarks for multimodal foundation models (MFMs) emphasize <strong>environment-centric</strong> spatial relations (relations among objects in a scene), while largely overlooking <strong>observer-centric</strong> relationships that require reasoning relative to an agent's viewpoint, pose, and motion. To bridge this gap, we introduce <strong>SAW-Bench</strong> (<strong>S</strong>ituated <strong>A</strong>wareness in the Real <strong>W</strong>orld), a novel benchmark for evaluating egocentric situated awareness using real-world videos. SAW-Bench comprises <strong>786</strong> self-recorded videos captured with Ray-Ban Meta (Gen&nbsp;2) smart glasses across diverse indoor and outdoor environments, along with over <strong>2,071</strong> <em>human-annotated</em> question-answer pairs. It probes a model's observer-centric understanding through <em>six</em> distinct awareness tasks. Our comprehensive evaluation reveals a <strong>37.66 percentage point</strong> human-model performance gap, even for the best-performing MFM, Gemini&nbsp;3&nbsp;Flash. Beyond this gap, our in-depth analysis uncovers systematic failure modes: although models can exploit partial geometric cues in egocentric videos, they frequently fail to infer a coherent camera geometry, resulting in consistent spatial reasoning errors. We position SAW-Bench as a benchmark for situated spatial intelligence, moving beyond passive observation to understanding physically grounded, observer-centric dynamics.
-            </p></details>
-        </div>
-    </section>
-
-    <!-- ===================== TASKS / DATA VIEWER ===================== -->
     <section id="tasks">
         <div class="wide">
             <span class="eyebrow">The Benchmark</span>
@@ -131,6 +117,31 @@
             </div>
         </div>
     </section>
+    <section id="overview" class="section-alt">
+        <div class="wide">
+            <span class="eyebrow">See the benchmark in action</span>
+            <h2 class="section-title">The world, from your point of view.</h2>
+            <p class="section-sub">An introduction to SAW-Bench, its six tasks, and the gap between seeing a scene and understanding your place in it.</p>
+            <div class="video-frame overview-film"><video controls playsinline preload="none" poster="./static/img/teaser.png" aria-label="SAW-Bench research overview"><source src="./saw-bench_video.mp4" type="video/mp4">Your browser does not support embedded video. <a href="./saw-bench_video.mp4">Download the overview.</a></video></div>
+            <div class="film-caption"><span>Recorded with Ray-Ban Meta (Gen 2) smart glasses</span><span>Real environments. Egocentric video.</span></div>
+        </div>
+    </section>
+
+    <!-- ===================== ABSTRACT ===================== -->
+    <section id="abstract">
+        <div class="wide motivation-layout">
+            <div><span class="eyebrow">Why situated awareness?</span><h2 class="section-title">Seeing the scene.<br><em>Knowing your place in it.</em></h2></div>
+            <div class="motivation-copy"><p>Recognizing objects is only part of understanding the physical world. To navigate and act, you also need to know where you are, which way you face, and how the world changes as you move.</p><p>SAW-Bench evaluates these observer-centric abilities using real-world videos. Models receive only the egocentric view, without a map or a global scene representation.</p>
+                <div class="perspective-pair"><div><span>Environment-centric</span><strong>Where are objects relative to each other?</strong></div><div><span>Observer-centric</span><strong>Where am I, and what can I do from here?</strong></div></div>
+            </div>
+            <details class="abstract-details"><summary>Read the full abstract</summary><p class="abstract-text">
+                A core aspect of human perception is <em>situated awareness</em>, the ability to relate ourselves to the surrounding physical environment and reason over possible actions in context. However, most existing benchmarks for multimodal foundation models (MFMs) emphasize <strong>environment-centric</strong> spatial relations (relations among objects in a scene), while largely overlooking <strong>observer-centric</strong> relationships that require reasoning relative to an agent's viewpoint, pose, and motion. To bridge this gap, we introduce <strong>SAW-Bench</strong> (<strong>S</strong>ituated <strong>A</strong>wareness in the Real <strong>W</strong>orld), a novel benchmark for evaluating egocentric situated awareness using real-world videos. SAW-Bench comprises <strong>786</strong> self-recorded videos captured with Ray-Ban Meta (Gen&nbsp;2) smart glasses across diverse indoor and outdoor environments, along with over <strong>2,071</strong> <em>human-annotated</em> question-answer pairs. It probes a model's observer-centric understanding through <em>six</em> distinct awareness tasks. Our comprehensive evaluation reveals a <strong>37.66 percentage point</strong> human-model performance gap, even for the best-performing MFM, Gemini&nbsp;3&nbsp;Flash. Beyond this gap, our in-depth analysis uncovers systematic failure modes: although models can exploit partial geometric cues in egocentric videos, they frequently fail to infer a coherent camera geometry, resulting in consistent spatial reasoning errors. We position SAW-Bench as a benchmark for situated spatial intelligence, moving beyond passive observation to understanding physically grounded, observer-centric dynamics.
+            </p></details>
+        </div>
+    </section>
+
+    <!-- ===================== TASKS / DATA VIEWER ===================== -->
+
 
     <!-- ===================== BENCHMARK DETAILS ===================== -->
     <section id="benchmark" class="section-alt">
@@ -231,7 +242,7 @@
                         <tr><td>Qwen3-VL 235B-A22B</td><td>41.40</td><td>43.50</td><td>33.41</td><td>53.11</td><td>30.13</td><td>46.00</td><td>54.32</td></tr>
                         <tr><td>Qwen3.5-9B (Thinking: on) <span class="note red">†</span></td><td>39.74</td><td>37.50</td><td>31.53</td><td>52.75</td><td class="second">30.57</td><td>42.00</td><td>52.47</td></tr>
                         <tr><td>Qwen3-VL 32B</td><td>38.58</td><td>44.00</td><td>29.14</td><td>48.35</td><td>29.26</td><td>52.00</td><td>52.47</td></tr>
-                        <tr><td>Qwen3-VL-8B-Thinking (Thinking: on; reproduction check) <span class="note red">†</span></td><td>38.00</td><td>37.50</td><td>30.58</td><td>49.08</td><td>23.58</td><td>51.00</td><td>51.85</td></tr>
+                        <tr><td>Qwen3-VL-8B-Thinking (Thinking: on)</td><td>38.00</td><td>37.50</td><td>30.58</td><td>49.08</td><td>23.58</td><td>51.00</td><td>51.85</td></tr>
                         <tr><td>Qwen3-VL 30B-A3B</td><td>36.55</td><td>39.00</td><td>29.62</td><td>43.04</td><td>27.07</td><td class="second">54.00</td><td>50.00</td></tr>
                         <tr><td>Qwen3.5-9B (Thinking: off) <span class="note red">†</span></td><td>36.46</td><td>29.00</td><td>33.21</td><td>42.49</td><td>27.95</td><td>40.00</td><td>51.85</td></tr>
                         <tr><td>Qwen2.5-VL 32B</td><td>36.46</td><td class="best">53.00</td><td>28.06</td><td>41.03</td><td>24.89</td><td>45.00</td><td>54.94</td></tr>
@@ -338,7 +349,7 @@
             <h2 class="section-title">Build on SAW-Bench.</h2>
             <p class="section-sub">If SAW-Bench supports your research, please cite our paper.</p>
             <div class="bibtex-wrap">
-                <button class="copy-btn" id="copyBib">Copy</button>
+                <button class="copy-btn" id="copyBib" aria-live="polite">Copy</button>
                 <pre class="bibtex" id="bibText">@inproceedings{li2026sawbench,
       title={{SAW}-Bench: Learning Situated Awareness in the Real World},
       author={Chuhan Li and Rilyn R. Han and Joy Hsu and Yongyuan Liang and Rajiv Dhawan and Jiajun Wu and Ming-Hsuan Yang and Xin Eric Wang},
@@ -363,11 +374,12 @@
             <p>SAW-Bench — Learning Situated Awareness in the Real World. © 2026 the authors.</p>
         </div>
     </footer>
-    </div><!-- /.page -->
+    </main><!-- /.page -->
 
+    <noscript><p class="noscript-note">Enable JavaScript to switch examples, sort results, and compare metrics. Research content, videos, and the full results table remain available below.</p></noscript>
     <!-- ===================== SCRIPTS ===================== -->
     <script src="./static/js/examples.js"></script>
     <script src="./static/js/medium-zoom.min.js"></script>
-    <script src="./static/js/site.js"></script>
+    <script src="./static/js/site3.js"></script>
 </body>
 </html>
