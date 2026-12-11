@@ -53,6 +53,9 @@
     <main class="page">
     <!-- ===================== HERO ===================== -->
     <header id="top" class="hero">
+        <div class="hero-motion" aria-hidden="true">
+            <video id="heroBackground" muted loop playsinline preload="none" tabindex="-1" poster="./static/img/index3/hero-background.jpg" data-src="./static/videos/hero-background.mp4"></video>
+        </div>
         <div class="wide hero-grid">
             <div class="hero-intro">
                 <p class="hero-kicker">Situated spatial intelligence</p>
@@ -65,6 +68,10 @@
                     <a class="btn btn-outline" href="https://huggingface.co/datasets/ucsbai/SAW-Bench" target="_blank" rel="noopener">Dataset</a>
                     <a class="btn btn-outline" href="saw-bench_poster.pdf" target="_blank" rel="noopener">Poster</a>
                     <a class="btn btn-outline" href="https://x.com/_Chuhan_Li/status/2024514740987580576" target="_blank" rel="noopener" aria-label="SAW-Bench on X">X</a>
+                </div>
+                <div class="download-command">
+                    <pre tabindex="0" aria-label="Dataset download command"><code id="downloadCommand">hf download ucsbai/SAW-Bench --repo-type dataset --local-dir ./SAW-Bench</code></pre>
+                    <button id="copyDownload" type="button" aria-label="Copy dataset download command" aria-live="polite">Copy</button>
                 </div>
                 <div class="recognition"><span class="recognition-spotlight">ICML 2026 <b>Spotlight</b></span><span class="recognition-award">CVPR 2026 · WMAS <b>Best Paper Runner-Up</b></span></div>
                 <div class="authors">
@@ -92,15 +99,18 @@
             </div>
             <div class="demo-stage" aria-label="Explore situated awareness examples">
                 <div class="demo-top"><span class="mono" id="demoLabel">SELF-LOCALIZATION</span><div class="demo-controls"><button id="demoPrev" type="button" aria-label="Previous task">‹</button><span class="mono" id="demoCount">01 / 06</span><button id="demoNext" type="button" aria-label="Next task">›</button></div></div>
-                <div class="demo-film"><video id="demoVideo" controls muted playsinline preload="metadata" poster="./static/img/index3/lecture-hall.jpg" src="./static/videos/4_3.mp4" aria-label="Egocentric video for the selected task"></video><span class="video-label mono" aria-hidden="true">EGOCENTRIC VIEW</span></div>
-                <div class="demo-content" aria-live="polite">
-                    <p class="demo-question" id="demoQuestion">Are you positioned near the corner, along the side, or near the center of the lecture hall?</p>
-                    <div class="demo-answer-grid"><div><span class="mono">MODEL ANSWER</span><strong id="demoPrediction">Side</strong><small id="demoModel">Gemini 3 Flash</small></div><div><span class="mono">GROUND TRUTH</span><strong id="demoAnswer">Corner</strong><small id="demoVerdict">A different point of view.</small></div></div>
+                <div class="demo-body">
+                    <div class="demo-film"><video id="demoVideo" controls muted playsinline preload="metadata" poster="./static/img/index3/lecture-hall.jpg" src="./static/videos/4_3.mp4" aria-label="Egocentric video for the selected task"></video><span class="video-label mono" aria-hidden="true">EGOCENTRIC VIEW</span></div>
+                    <div class="demo-content" aria-live="polite">
+                        <p class="demo-question" id="demoQuestion">Are you positioned near the corner, along the side, or near the center of the lecture hall?</p>
+                        <div class="demo-answer-grid"><div><span class="mono">MODEL ANSWER</span><strong id="demoPrediction">Side</strong><small id="demoModel">Gemini 3 Flash</small></div><div><span class="mono">GROUND TRUTH</span><strong id="demoAnswer">Corner</strong><small id="demoVerdict">A different point of view.</small></div></div>
+                    </div>
                 </div>
                 <div class="demo-bottom"><span>Real videos. Actual model predictions.</span><a href="#tasks">Explore all six tasks</a></div>
             </div>
         </div>
         <a class="scroll-cue" href="#tasks">See it from your own perspective<span aria-hidden="true"></span></a>
+        <button class="background-toggle" id="backgroundToggle" type="button" aria-label="Play background video" aria-pressed="false">Play background</button>
     </header>
     <div class="benchmark-strip"><div class="wide"><div><strong>786</strong><span>real-world videos</span></div><div><strong>2,071</strong><span>human-annotated questions</span></div><div><strong>6</strong><span>awareness tasks</span></div><div><strong>37.66<span> pp</span></strong><span>human–model gap in the paper</span></div></div></div>
 

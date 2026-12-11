@@ -141,17 +141,19 @@
             sections.forEach(function (s) { observer.observe(s); });
         }
 
-        // ---- Copy BibTeX ----
-        var copyBtn = document.getElementById('copyBib');
-        if (copyBtn) {
+        // ---- Copy citation and download command ----
+        [['copyBib', 'bibText', 'citation'], ['copyDownload', 'downloadCommand', 'command']].forEach(function (item) {
+            var copyBtn = document.getElementById(item[0]);
+            var copyText = document.getElementById(item[1]);
+            if (!copyBtn || !copyText) return;
             copyBtn.addEventListener('click', function () {
-                var txt = document.getElementById('bibText').textContent;
+                var txt = copyText.textContent;
                 Promise.resolve().then(function () { return navigator.clipboard.writeText(txt); }).then(function () {
                     copyBtn.textContent = 'Copied!';
                     setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1800);
-                }).catch(function () { copyBtn.textContent = 'Select citation to copy'; var range = document.createRange(); range.selectNodeContents(document.getElementById('bibText')); var selection = window.getSelection(); selection.removeAllRanges(); selection.addRange(range); });
+                }).catch(function () { copyBtn.textContent = 'Select ' + item[2] + ' to copy'; var range = document.createRange(); range.selectNodeContents(copyText); var selection = window.getSelection(); selection.removeAllRanges(); selection.addRange(range); });
             });
-        }
+        });
 
         // ---- Sortable leaderboard (sorts within each group) ----
         var table = document.querySelector('table.lb');
@@ -348,7 +350,7 @@
     });
     renderExample();
 
-    // Pause media when the page is hidden; playback always starts with the visitor.
+    // Pause all media when the page is hidden. Examples resume only on request.
     document.addEventListener('visibilitychange', function () {
         if (document.hidden) document.querySelectorAll('video').forEach(function (item) { item.pause(); });
     });
@@ -360,4 +362,48 @@
             if (!entries[0].isIntersecting) video.pause();
         }, { rootMargin: '-62px 0px 0px 0px' }).observe(hero);
     }
+})();
+
+// A single compressed montage provides motion without loading six background videos.
+(function () {
+    var background = document.getElementById('heroBackground');
+    var button = document.getElementById('backgroundToggle');
+    if (!background || !button) return;
+    var motion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    var enabled = !(motion && motion.matches);
+    var inView = true;
+    function updateButton() {
+        var playing = !background.paused;
+        button.textContent = playing ? 'Pause background' : 'Play background';
+        button.setAttribute('aria-label', playing ? 'Pause background video' : 'Play background video');
+        button.setAttribute('aria-pressed', String(playing));
+    }
+    function syncPlayback() {
+        if (enabled && inView && !document.hidden) {
+            if (!background.getAttribute('src')) background.src = background.dataset.src;
+            background.muted = true;
+            var playback = background.play();
+            if (playback) playback.catch(updateButton);
+        } else background.pause();
+        updateButton();
+    }
+    background.addEventListener('play', updateButton);
+    background.addEventListener('pause', updateButton);
+    button.addEventListener('click', function () {
+        enabled = background.paused;
+        syncPlayback();
+    });
+    if (motion) motion.addEventListener('change', function () {
+        enabled = !motion.matches;
+        syncPlayback();
+    });
+    document.addEventListener('visibilitychange', syncPlayback);
+    if ('IntersectionObserver' in window) {
+        inView = false;
+        new IntersectionObserver(function (entries) {
+            inView = entries[0].isIntersecting;
+            syncPlayback();
+        }).observe(document.getElementById('top'));
+    }
+    syncPlayback();
 })();
