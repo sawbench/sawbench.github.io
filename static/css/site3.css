@@ -144,6 +144,7 @@ section { padding: clamp(65px, 8vw, 112px) 0; }
 .mname, .mpick, .mreason { font-size: 14px; }
 .opt-tag { font-size: 12px; }
 .overview-film { max-width: none; border-radius: 12px; border: 1px solid var(--border); }
+.overview-film video { width: 100%; height: auto; aspect-ratio: auto; }
 .film-caption { max-width: none; font-size: 13px; }
 .motivation-layout { gap: 34px 65px; }
 .motivation-layout em { color: var(--muted); }
